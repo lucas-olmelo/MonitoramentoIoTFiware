@@ -1,0 +1,50 @@
+@model EntidadeViewModel
+@{
+    ViewData["Title"] = "Cadastro de Entidade (Orion)";
+}
+
+<h2>Cadastro / Edição de Entidade no Orion</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Save" method="post">
+            <input type="hidden" name="Operacao" value="@ViewBag.Operacao" />
+
+            <div class="form-group">
+                <label for="Id" class="control-label">ID da Entidade (ex: urn:ngsi-ld:Lamp:001)</label>
+                @if (ViewBag.Operacao == "I")
+                {
+                    <input asp-for="Id" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Id" class="form-control" readonly />
+                }
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="Type" class="control-label">Tipo</label>
+                @if (ViewBag.Operacao == "I")
+                {
+                    <input asp-for="Type" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Type" class="form-control" readonly />
+                }
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="AtributosJson" class="control-label">Atributos / Comandos (JSON NGSI-v2)</label>
+                <textarea asp-for="AtributosJson" rows="12" class="form-control font-monospace"></textarea>
+                <span asp-validation-for="AtributosJson" class="text-danger"></span>
+            </div>
+
+            <input type="submit" value="Salvar no Orion" class="btn btn-success" />
+            &nbsp;
+            <a href="/Entidade/Index" class="btn btn-light">Voltar</a>
+        </form>
+    </div>
+</div>

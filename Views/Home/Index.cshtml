@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="jumbotron bg-light border">
+    <h1 class="display-5">Sistema de Monitoramento e Controle IoT com FIWARE</h1>
+    <p class="lead">
+        Aplicação ASP.NET Core MVC integrada diretamente às APIs REST do <strong>FIWARE</strong> (IoT Agent MQTT, Orion Context Broker e STH-Comet) para gestão de dispositivos ESP32, consulta histórica via AJAX e dashboard analítico com controle automático de alertas.
+    </p>
+    <hr class="my-4" />
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Dashboard &amp; Alertas</h5>
+                    <p class="card-text">Acompanhe temperatura, umidade e luminosidade em tempo real com gráficos históricos do STH-Comet, cálculo de média móvel e envio automático de alertas ao ESP32.</p>
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-sm">Abrir Dashboard</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Consulta de Mensagens IoT</h5>
+                    <p class="card-text">Pesquise leituras persistidas no MongoDB pelo STH-Comet com filtros por sensor, quantidade e faixa de valores utilizando chamadas AJAX.</p>
+                    <a asp-controller="ConsultaIoT" asp-action="ExibeConsultaAvancada" class="btn btn-success btn-sm">Consultar via AJAX</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">CRUDs FIWARE</h5>
+                    <p class="card-text">Gerencie Dispositivos (IoT Agent), Entidades (Orion) e Subscriptions (STH-Comet) diretamente pelas APIs do servidor AWS.</p>
+                    <a asp-controller="Dispositivo" asp-action="Index" class="btn btn-info btn-sm">Dispositivos</a>
+                    <a asp-controller="Entidade" asp-action="Index" class="btn btn-outline-info btn-sm">Entidades</a>
+                    <a asp-controller="Subscription" asp-action="Index" class="btn btn-outline-secondary btn-sm">Subscriptions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <fieldset class="form-group mt-3">
+        <legend>Configuração da Instância EC2 (FIWARE)</legend>
+
+        @if (TempData["MsgConfig"] != null)
+
+        {
+            <div class="alert alert-success py-2">@TempData["MsgConfig"]</div>
+        }
+        @if (TempData["ErroConfig"] != null)
+
+        {
+            <div class="alert alert-danger py-2">@TempData["ErroConfig"]</div>
+        }
+
+        <form asp-controller="Home" asp-action="AtualizarConfiguracao" method="post">
+            <div class="form-row align-items-end">
+                <div class="col-md-5 mb-2">
+                    <label for="ipServidor">IP Público da AWS EC2</label>
+                    <input type="text" id="ipServidor" name="ipServidor" value="@ViewBag.IpServidor"
+                           class="form-control" placeholder="Ex: 52.87.253.232" required />
+                </div>
+                @* <div class="col-md-4 mb-2">
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input" id="usarProxyFesa"
+                               name="usarProxyFesa" value="true" @(ViewBag.UsarProxyFesa == true ? "checked" : "") />
+                        <label class="form-check-label" for="usarProxyFesa">Usar Proxy Corporativo (FESA)</label>
+                    </div>
+                </div> *@
+                <div class="col-md-3 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block">Aplicar IP</button>
+                </div>
+            </div>
+        </form>
+
+        <small class="text-muted d-block mt-2">
+            <strong>Endpoints ativos:</strong>
+            Orion: <code>@ViewBag.UrlOrion</code> |
+            IoT Agent: <code>@ViewBag.UrlIotAgent</code> |
+            STH-Comet: <code>@ViewBag.UrlSthComet</code> |
+            Service: <code>@ViewBag.FiwareService</code>
+        </small>
+    </fieldset>
+</div>

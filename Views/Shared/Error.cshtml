@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h2 class="text-danger">Um erro ocorreu durante o processamento da sua requisição.</h2>
+<hr />
+<p>
+    <strong>Detalhes do erro:</strong>
+</p>
+<div class="alert alert-danger">
+    <code>@Model.Erro</code>
+</div>
+<a href="javascript:history.back()" class="btn btn-secondary">Voltar</a>

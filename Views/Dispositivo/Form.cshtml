@@ -1,0 +1,81 @@
+@model DispositivoViewModel
+@{
+    ViewData["Title"] = "Cadastro de Dispositivo IoT";
+}
+
+<h2>Cadastro de Dispositivo IoT (IoT Agent)</h2>
+
+@if (ViewBag.Operacao == "I")
+{
+    <div class="mb-3">
+        <small class="text-muted d-block mb-1">Preenchimento rápido (modelos do projeto ESP32):</small>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetDispositivo('lamp')">Preset lamp001 (LED+LDR)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetDispositivo('dht')">Preset dht001 (DHT11)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetDispositivo('rgb')">Preset rgb001 (LED RGB)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetDispositivo('alert')">Preset alert001 (Alerta)</button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Save" method="post">
+            <input type="hidden" name="Operacao" value="@ViewBag.Operacao" />
+
+            <div class="form-group">
+                <label for="Id" class="control-label">Device ID (ex: lamp001, dht001, rgb001, alert001)</label>
+                @if (ViewBag.Operacao == "I")
+                {
+                    <input asp-for="Id" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Id" class="form-control" readonly />
+                }
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="EntityName" class="control-label">Entity Name no Orion (ex: urn:ngsi-ld:Dht:001)</label>
+                <input asp-for="EntityName" class="form-control" />
+                <span asp-validation-for="EntityName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="EntityType" class="control-label">Tipo da Entidade</label>
+                <select asp-for="EntityType" asp-items="ViewBag.TiposEntidade" class="form-control"></select>
+                <span asp-validation-for="EntityType" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="ApiKey" class="control-label">ApiKey</label>
+                    <input asp-for="ApiKey" class="form-control" />
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="Protocol" class="control-label">Protocolo</label>
+                    <input asp-for="Protocol" class="form-control" />
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="Transport" class="control-label">Transporte</label>
+                    <input asp-for="Transport" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="AtributosTexto" class="control-label">Atributos (formato: <code>object_id:name:type</code> separados por <code>;</code>)</label>
+                <input asp-for="AtributosTexto" class="form-control" placeholder="Ex: t:temperature:Float; h:humidity:Float" />
+                <span asp-validation-for="AtributosTexto" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="ComandosTexto" class="control-label">Comandos (separados por vírgula)</label>
+                <input asp-for="ComandosTexto" class="form-control" placeholder="Ex: on, off  ou  color, off  ou  alert" />
+                <span asp-validation-for="ComandosTexto" class="text-danger"></span>
+            </div>
+
+            <input type="submit" value="Salvar dados" class="btn btn-success" />
+            &nbsp;
+            <a href="/Dispositivo/Index" class="btn btn-light">Voltar</a>
+        </form>
+    </div>
+</div>

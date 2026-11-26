@@ -1,0 +1,48 @@
+@model List<EntidadeViewModel>
+@{
+    ViewData["Title"] = "Entidades (Orion Context Broker)";
+}
+
+<h2>Listagem de Entidades no Orion Context Broker (Porta 1026)</h2>
+<a href="/Entidade/Create" class="btn btn-primary mb-3">Nova Entidade</a>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Ações</th>
+                <th>ID da Entidade</th>
+                <th>Tipo</th>
+                <th>Valores Atuais</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Nenhuma entidade encontrada no Orion Context Broker.</td>
+                </tr>
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="white-space: nowrap;">
+                        <a href="/Entidade/Edit?id=@Uri.EscapeDataString(item.Id)" class="btn btn-info btn-sm">Editar / Ver JSON</a>
+                        <a href="javascript:apagarEntidade('@item.Id')" class="btn btn-danger btn-sm">Apagar</a>
+                    </td>
+                    <td><strong>@item.Id</strong></td>
+                    <td>@item.Type</td>
+                    <td>@item.ResumoAtributos</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function apagarEntidade(id) {
+        if (confirm('Confirma a exclusão da entidade "' + id + '" no Orion?')) {
+            location.href = '/Entidade/Delete?id=' + encodeURIComponent(id);
+        }
+    }
+</script>

@@ -1,0 +1,79 @@
+@model SubscriptionViewModel
+@{
+    ViewData["Title"] = "Cadastro de Subscription";
+}
+
+<h2>Cadastro de Subscription (Orion &rarr; STH-Comet)</h2>
+
+@if (ViewBag.Operacao == "I")
+{
+    <div class="mb-3">
+        <small class="text-muted d-block mb-1">Preenchimento rápido:</small>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetSubscription('dht')">Preset DHT11 (Temp &amp; Umidade)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="preencherPresetSubscription('lamp')">Preset Lamp (Luminosidade)</button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Save" method="post">
+            <input type="hidden" name="Operacao" value="@ViewBag.Operacao" />
+
+            @if (ViewBag.Operacao == "A")
+            {
+                <div class="form-group">
+                    <label for="Id" class="control-label">ID da Subscription</label>
+                    <input asp-for="Id" class="form-control" readonly />
+                </div>
+            }
+
+            <div class="form-group">
+                <label for="Description" class="control-label">Descrição</label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-7">
+                    <label for="EntityId" class="control-label">ID da Entidade</label>
+                    <input asp-for="EntityId" class="form-control" placeholder="urn:ngsi-ld:Dht:001" />
+                    <span asp-validation-for="EntityId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-5">
+                    <label for="EntityType" class="control-label">Tipo da Entidade</label>
+                    <input asp-for="EntityType" class="form-control" placeholder="Dht" />
+                    <span asp-validation-for="EntityType" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-7">
+                    <label for="Attributes" class="control-label">Atributos (separados por vírgula)</label>
+                    <input asp-for="Attributes" class="form-control" placeholder="temperature, humidity" />
+                    <span asp-validation-for="Attributes" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-5">
+                    <label for="AttributeType" class="control-label">Tipo do Atributo (STH-Comet)</label>
+                    <select asp-for="AttributeType" asp-items="ViewBag.TiposAtributo" class="form-control"></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="NotificationUrl" class="control-label">URL de Notificação</label>
+                <input asp-for="NotificationUrl" class="form-control" />
+            </div>
+
+            @if (ViewBag.Operacao == "A")
+            {
+                <div class="form-group">
+                    <label for="Status" class="control-label">Status</label>
+                    <select asp-for="Status" asp-items="ViewBag.StatusLista" class="form-control"></select>
+                </div>
+            }
+
+            <input type="submit" value="Salvar Subscription" class="btn btn-success" />
+            &nbsp;
+            <a href="/Subscription/Index" class="btn btn-light">Voltar</a>
+        </form>
+    </div>
+</div>

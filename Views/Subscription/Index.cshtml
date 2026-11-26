@@ -1,0 +1,54 @@
+@model List<SubscriptionViewModel>
+@{
+    ViewData["Title"] = "Subscriptions (STH-Comet)";
+}
+
+<h2>Subscriptions do Orion para o STH-Comet</h2>
+<a href="/Subscription/Create" class="btn btn-primary mb-3">Nova Subscription</a>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Ações</th>
+                <th>Descrição</th>
+                <th>Entidade</th>
+                <th>Atributos</th>
+                <th>Status</th>
+                <th>Notificações Enviadas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Nenhuma subscription cadastrada no Orion.</td>
+                </tr>
+            }
+            @foreach (var sub in Model)
+            {
+                <tr>
+                    <td style="white-space: nowrap;">
+                        <a href="/Subscription/Edit?id=@Uri.EscapeDataString(sub.Id)" class="btn btn-info btn-sm">Editar</a>
+                        <a href="javascript:apagarSubscription('@sub.Id')" class="btn btn-danger btn-sm">Apagar</a>
+                    </td>
+                    <td>@sub.Description</td>
+                    <td>@sub.EntityId <small class="text-muted">(@sub.EntityType)</small></td>
+                    <td><code>@sub.Attributes</code></td>
+                    <td>
+                        <span class="badge @(sub.Status == "active" ? "badge-success" : "badge-secondary")">@sub.Status</span>
+                    </td>
+                    <td>@sub.TimesSent</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function apagarSubscription(id) {
+        if (confirm('Confirma a exclusão desta subscription no Orion?')) {
+            location.href = '/Subscription/Delete?id=' + encodeURIComponent(id);
+        }
+    }
+</script>

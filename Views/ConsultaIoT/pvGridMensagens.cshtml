@@ -1,0 +1,35 @@
+@model List<MensagemIoTViewModel>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Nenhuma mensagem encontrada no STH-Comet para os filtros informados. Verifique se o ESP32 está rodando e se as Subscriptions estão ativas.
+    </div>
+}
+else
+{
+    <p class="text-muted">Total de mensagens retornadas: <strong>@Model.Count</strong></p>
+    <table class="table table-striped table-bordered table-sm">
+        <thead class="thead-dark">
+            <tr>
+                <th>Data / Hora</th>
+                <th>Entidade</th>
+                <th>Tipo</th>
+                <th>Grandeza (Atributo)</th>
+                <th>Valor Medido</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var msg in Model)
+            {
+                <tr>
+                    <td>@msg.DataHora.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td>@msg.EntityId</td>
+                    <td>@msg.EntityType</td>
+                    <td><code>@msg.Atributo</code></td>
+                    <td><strong>@msg.Valor.ToString("0.0") @msg.Unidade</strong></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
